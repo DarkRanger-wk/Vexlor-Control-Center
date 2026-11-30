@@ -4,7 +4,7 @@ import { onRequest } from '../functions/_middleware.js';
 
 test('admin API does not expose credentialed CORS access', async () => {
   const response = await onRequest({
-    request: new Request('https://infos-vcc.pages.dev/api/admin/auth/me'),
+    request: new Request('https://www.vexlor.de/api/admin/auth/me'),
     next: async () => Response.json({ ok: true }),
   });
 
@@ -14,7 +14,7 @@ test('admin API does not expose credentialed CORS access', async () => {
 
 test('admin preflight does not grant cross-origin access', async () => {
   const response = await onRequest({
-    request: new Request('https://infos-vcc.pages.dev/api/admin/auth/login', { method: 'OPTIONS' }),
+    request: new Request('https://www.vexlor.de/api/admin/auth/login', { method: 'OPTIONS' }),
     next: async () => { throw new Error('Preflight must not reach the handler.'); },
   });
 
@@ -24,7 +24,7 @@ test('admin preflight does not grant cross-origin access', async () => {
 
 test('public APIs retain their existing cross-origin access', async () => {
   const response = await onRequest({
-    request: new Request('https://infos-vcc.pages.dev/api/features'),
+    request: new Request('https://www.vexlor.de/api/features'),
     next: async () => Response.json({ ok: true }),
   });
 

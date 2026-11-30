@@ -8,7 +8,7 @@ const token = 'R'.repeat(43);
 const tokenHash = createHash('sha256').update(token).digest('hex');
 
 function createRequest(method, body) {
-  return new Request('https://infos-vcc.pages.dev/api/codes/rewards', {
+  return new Request('https://www.vexlor.de/api/codes/rewards', {
     method,
     headers: {
       Authorization: `Bearer ${token}`,

@@ -44,7 +44,7 @@ test('admin sessions remain valid for ten years unless explicitly revoked', asyn
   const createdAt = Math.floor(Date.now() / 1000);
   const session = await createAdminSession(
     db,
-    new Request('https://infos-vcc.pages.dev/api/admin/auth/login', { headers: { 'User-Agent': 'test' } }),
+    new Request('https://www.vexlor.de/api/admin/auth/login', { headers: { 'User-Agent': 'test' } }),
     { id: 'admin-id', role_id: 'super_admin' },
     {},
   );

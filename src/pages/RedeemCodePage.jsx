@@ -4,7 +4,7 @@ import { Icon } from '../components/Icon'
 import { applyThemeToValues, themePresets } from '../services/customization.mjs'
 import '../styles/redeem.css'
 
-const apiBaseUrl = 'https://infos-vcc.pages.dev'
+const apiBaseUrl = 'https://www.vexlor.de'
 const equippableRewardTypes = new Set(['badge', 'profile_badge', 'frame', 'profile_frame', 'profile_color', 'color', 'theme'])
 
 async function loadPublicCollection(path) {

@@ -216,7 +216,7 @@ export default function AdminPage({ notifyError, notifyInfo }) {
     if (error) return <section className="panel admin-error" role="alert">{error}</section>
     if (section === 'backups') {
       const downloadBackup = async () => {
-        const response = await fetch('https://infos-vcc.pages.dev/api/admin/backups', { credentials: 'include' })
+        const response = await fetch('https://www.vexlor.de/api/admin/backups', { credentials: 'include' })
         if (!response.ok) {
           window.alert((await response.json().catch(() => ({ error: 'Backup konnte nicht erstellt werden.' }))).error)
           return

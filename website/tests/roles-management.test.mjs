@@ -50,7 +50,7 @@ function createDb() {
 }
 
 function createRequest(body) {
-  return new Request('https://infos-vcc.pages.dev/api/admin/roles', {
+  return new Request('https://www.vexlor.de/api/admin/roles', {
     method: 'POST',
     headers: {
       Cookie: `vcc_admin_session=${sessionToken}`,

@@ -10,7 +10,7 @@ const token = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 const ticketId = 'abcdefghijklmnopqrstuv';
 
 function createRequest(id = installId, bearer = token) {
-  return new Request(`https://infos-vcc.pages.dev/api/tickets/${ticketId}`, {
+  return new Request(`https://www.vexlor.de/api/tickets/${ticketId}`, {
     headers: {
       Authorization: `Bearer ${bearer}`,
       'X-VCC-Install-Id': id,

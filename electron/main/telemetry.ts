@@ -3,7 +3,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import { join } from 'node:path'
 import { app } from 'electron'
 
-const telemetryUrl = 'https://infos-vcc.pages.dev/api/telemetry/event'
+const telemetryUrl = 'https://www.vexlor.de/api/telemetry/event'
 const queueDir = join(app.getPath('userData'), 'telemetry')
 const queueFile = join(queueDir, 'queue.json')
 const installFile = join(queueDir, 'install-id.txt')

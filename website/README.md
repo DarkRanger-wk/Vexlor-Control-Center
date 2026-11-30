@@ -13,7 +13,7 @@ Open `http://localhost:4173`. Release information comes from the public GitHub A
 
 ## Cloudflare Pages deployment
 
-The Pages project name `infos-vcc` maps to `https://infos-vcc.pages.dev`.
+The Cloudflare Pages project remains `infos-vcc`. Its custom domain `https://www.vexlor.de` must first be added in Cloudflare Pages after the required DNS records have been configured at STRATO and pointed to Cloudflare. Do not deploy the updated client/API domain references until DNS and the Pages custom domain are active.
 
 1. Sign in to the Cloudflare account that owns the `infos-vcc` Pages project:
 

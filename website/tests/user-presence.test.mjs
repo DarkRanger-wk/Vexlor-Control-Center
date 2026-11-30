@@ -8,7 +8,7 @@ const installId = '8e3f44d0-5ef5-4db4-b4b2-84ebd424aa9a';
 const token = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 
 function presenceRequest({ name = 'Alex', bearer = token } = {}) {
-  return new Request('https://infos-vcc.pages.dev/api/users/presence', {
+  return new Request('https://www.vexlor.de/api/users/presence', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${bearer}`,
@@ -46,7 +46,7 @@ async function createPresenceDb() {
 }
 
 function createAdminRequest() {
-  return new Request('https://infos-vcc.pages.dev/api/admin/users?limit=100&offset=100', {
+  return new Request('https://www.vexlor.de/api/admin/users?limit=100&offset=100', {
     headers: { Cookie: 'vcc_admin_session=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' },
   });
 }

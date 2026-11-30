@@ -52,7 +52,7 @@ function createDb() {
 
 test('code creation stores a normal public code and ignores the legacy secret flag', async () => {
   const db = createDb();
-  const request = new Request('https://infos-vcc.pages.dev/api/admin/codes', {
+  const request = new Request('https://www.vexlor.de/api/admin/codes', {
     method: 'POST',
     headers: {
       Cookie: `vcc_admin_session=${sessionToken}`,

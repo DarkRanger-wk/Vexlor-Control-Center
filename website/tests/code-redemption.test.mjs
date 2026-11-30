@@ -61,7 +61,7 @@ function createDb({ redemptionChanges = 1, currentRedemptions = 0, ticketIdentit
 }
 
 function createRequest(body) {
-  return new Request('https://infos-vcc.pages.dev/api/codes/redeem', {
+  return new Request('https://www.vexlor.de/api/codes/redeem', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',

@@ -33,8 +33,8 @@ const maxImageBytes = 5 * 1024 * 1024
 const customizationColorKeys = ['accent', 'background', 'sidebar', 'card', 'menu', 'button', 'border', 'text', 'muted'] as const
 const customizationIcons = new Set(['dashboard', 'monitor', 'library', 'performance', 'network', 'tools', 'arcade', 'target', 'clock', 'crown', 'bolt', 'launch', 'screenshot', 'copy', 'save', 'zoomIn', 'zoomOut', 'settings', 'refresh', 'cpu', 'memory', 'windows', 'spark', 'arrow'])
 const customizationNavigation = new Set(['Dashboard', 'System Monitor', 'Spielebibliothek', 'Performance', 'Network Center', 'Gaming Tools', 'Vexlor Arcade', 'Screenshot Tool', 'Customization', 'Einstellungen', 'Über Vexlor'])
-const adminApiBaseUrl = 'https://infos-vcc.pages.dev'
-const ticketApiBaseUrl = 'https://infos-vcc.pages.dev'
+const adminApiBaseUrl = 'https://www.vexlor.de'
+const ticketApiBaseUrl = 'https://www.vexlor.de'
 const adminSessionFile = join(app.getPath('userData'), 'admin-session.bin')
 let adminSessionCookie: string | null = null
 let userPresenceTimer: NodeJS.Timeout | null = null
@@ -638,7 +638,7 @@ function registerIpcHandlers(): void {
   register('timer-widget:update-state', (value) => updateTimerWidgetState(value))
   register('external:open-email', async (...args) => {
     assertNoArgs(args)
-    return shell.openExternal('mailto:kontakt.noah224@gmail.com')
+    return shell.openExternal('mailto:info@vexlor.de')
   })
   register('window:minimize', (...args) => {
     assertNoArgs(args)

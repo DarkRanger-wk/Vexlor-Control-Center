@@ -9,7 +9,7 @@ const tokenHash = createHash('sha256').update(token).digest('hex');
 const profile = { roundsPlayed: 4, favorites: ['snake'] };
 
 function createRequest(method, body) {
-  return new Request('https://infos-vcc.pages.dev/api/arcade/profile', {
+  return new Request('https://www.vexlor.de/api/arcade/profile', {
     method,
     headers: {
       Authorization: `Bearer ${token}`,
