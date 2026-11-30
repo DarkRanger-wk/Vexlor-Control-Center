@@ -19,6 +19,13 @@ test('describes the 0.2.5 release in detail', () => {
   )
 })
 
+test('describes the timer and stopwatch window fix in German', () => {
+  assert.equal(
+    createGermanReleaseNotes('0.2.7', ['fix: make timer and stopwatch widget appear reliably']),
+    'Änderungen in Version 0.2.7:\n\n- Schwebendes Timer- und Stoppuhr-Fenster zuverlässig oben rechts anzeigen; Signalton beim Ablauf des Timers sichergestellt.',
+  )
+})
+
 test('rejects unknown subjects and empty releases instead of publishing generic notes', () => {
   assert.throws(() => createGermanReleaseNotes('0.2.5', ['feat(settings): add color controls']), /deutsche Versionshinweis-Übersetzung/)
   assert.throws(() => createGermanReleaseNotes('0.2.5', []), /keine konkreten Änderungen/)

@@ -112,17 +112,20 @@ function hasVisibleTimer(): boolean {
 
 function createWidgetWindow(): void {
   if (widgetWindow && !widgetWindow.isDestroyed()) {
-    widgetWindow.setBounds(getWidgetBounds())
-    if (!widgetWindow.isVisible()) widgetWindow.showInactive()
+    widgetWindow.setBounds(getWidgetBounds(widgetWindow.getBounds().width, widgetWindow.getBounds().height))
+    widgetWindow.setAlwaysOnTop(true, 'screen-saver')
+    if (!widgetWindow.isVisible()) {
+      widgetWindow.showInactive()
+      widgetWindow.moveTop()
+    }
     return
   }
 
   const width = 338
   const height = 166
+  const bounds = getWidgetBounds(width, height)
   const window = new BrowserWindow({
-    ...getWidgetBounds(width, height),
-    width,
-    height,
+    ...bounds,
     frame: false,
     transparent: true,
     backgroundColor: '#00000000',
@@ -155,17 +158,25 @@ function createWidgetWindow(): void {
   window.on('closed', () => {
     if (widgetWindow === window) widgetWindow = null
   })
-  window.once('ready-to-show', () => {
+  const showWidget = () => {
     if (window.isDestroyed()) return
+    window.setBounds(getWidgetBounds(width, height))
+    window.setAlwaysOnTop(true, 'screen-saver')
     sendStateToWidget()
-    window.showInactive()
-  })
-  window.webContents.on('did-finish-load', sendStateToWidget)
+    if (!window.isVisible()) window.showInactive()
+    window.moveTop()
+  }
+  window.once('ready-to-show', showWidget)
+  window.webContents.once('did-finish-load', showWidget)
 
   if (process.env.ELECTRON_RENDERER_URL) {
-    void window.loadURL(new URL('timer-widget.html', process.env.ELECTRON_RENDERER_URL).href)
+    void window.loadURL(new URL('timer-widget.html', process.env.ELECTRON_RENDERER_URL).href).catch((error: unknown) => {
+      console.error('Timer-Fenster konnte nicht geladen werden.', error)
+    })
   } else {
-    void window.loadFile(join(__dirname, '../renderer/timer-widget.html'))
+    void window.loadFile(join(__dirname, '../renderer/timer-widget.html')).catch((error: unknown) => {
+      console.error('Timer-Fenster konnte nicht geladen werden.', error)
+    })
   }
 }
 
@@ -174,11 +185,13 @@ function getWidgetBounds(width = 338, height = 166): Electron.Rectangle {
     ? screen.getDisplayMatching(mainWindow.getBounds())
     : screen.getPrimaryDisplay()
   const { x, y, width: workWidth, height: workHeight } = display.workArea
+  const boundedWidth = Math.max(1, Math.min(width, workWidth - 16))
+  const boundedHeight = Math.max(1, Math.min(height, workHeight - 36))
   return {
-    x: Math.max(x + 8, x + workWidth - width - 18),
+    x: Math.max(x + 8, x + workWidth - boundedWidth - 18),
     y: y + 18,
-    width: Math.min(width, workWidth - 16),
-    height: Math.min(height, workHeight - 36),
+    width: boundedWidth,
+    height: boundedHeight,
   }
 }
 
