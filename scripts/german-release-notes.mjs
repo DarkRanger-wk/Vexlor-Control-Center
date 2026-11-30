@@ -5,6 +5,7 @@ const translations = new Map([
   ['feat: spielhalle und admin-bereich erweitern', 'Spielhalle um passende Szenen und spielbezogene Erfolge erweitert; der Admin-Bereich zeigt App-Nutzer mit Online-Status und behält Anmeldungen bis zu einem Update.'],
   ['feat: website-domain und rechtstexte aktualisieren', 'Website auf www.vexlor.de umgestellt und offizielles Favicon ergänzt; rechtliche Hinweise im Impressum entfernt und Kontaktadresse auf info@vexlor.de geändert.'],
   ['fix: make timer and stopwatch widget appear reliably', 'Schwebendes Timer- und Stoppuhr-Fenster zuverlässig oben rechts anzeigen; Signalton beim Ablauf des Timers sichergestellt.'],
+  ['fix: repair timer widget preload and remove idle hint', 'Schwebendes Fenster für Timer und Stoppuhr durch korrigierten Preload-Pfad repariert; Timer-Signalton wieder funktionsfähig; Hinweis im Timer-Leerlauf entfernt.'],
   ['fix: repair system snapshot and arcade profile storage', 'Fehler in der Systemübersicht und der Speicherung des Arcade-Profils behoben.'],
   ['feat: publish vexlor website and opt-in telemetry', 'Vexlor-Website und optionale Nutzungsstatistiken veröffentlicht.'],
   ['fix: preserve install location during updates', 'Installationsort bei Updates beibehalten.'],

@@ -138,7 +138,7 @@ function createWidgetWindow(): void {
     alwaysOnTop: true,
     roundedCorners: true,
     webPreferences: {
-      preload: join(__dirname, '../preload/timer-widget.js'),
+      preload: join(__dirname, '../preload/timerWidget.js'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,

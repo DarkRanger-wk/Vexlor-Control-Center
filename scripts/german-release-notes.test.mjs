@@ -26,6 +26,13 @@ test('describes the timer and stopwatch window fix in German', () => {
   )
 })
 
+test('describes the timer widget preload fix in German', () => {
+  assert.equal(
+    createGermanReleaseNotes('0.2.8', ['fix: repair timer widget preload and remove idle hint']),
+    'Änderungen in Version 0.2.8:\n\n- Schwebendes Fenster für Timer und Stoppuhr durch korrigierten Preload-Pfad repariert; Timer-Signalton wieder funktionsfähig; Hinweis im Timer-Leerlauf entfernt.',
+  )
+})
+
 test('rejects unknown subjects and empty releases instead of publishing generic notes', () => {
   assert.throws(() => createGermanReleaseNotes('0.2.5', ['feat(settings): add color controls']), /deutsche Versionshinweis-Übersetzung/)
   assert.throws(() => createGermanReleaseNotes('0.2.5', []), /keine konkreten Änderungen/)
