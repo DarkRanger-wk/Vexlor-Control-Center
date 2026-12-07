@@ -41,6 +41,7 @@ export async function onRequestGet({ request, env }) {
 
     const totalInstallations = Number(stats?.totalInstallations ?? 0);
     return Response.json({
+      firstInstallations: totalInstallations,
       totalInstallations,
       activeUsers: Number(stats?.activeUsers ?? 0),
       currentUsers: Number(stats?.currentUsers ?? 0),

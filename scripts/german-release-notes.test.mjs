@@ -33,6 +33,13 @@ test('describes the timer widget preload fix in German', () => {
   )
 })
 
+test('describes the 0.2.9 release in German', () => {
+  assert.equal(
+    createGermanReleaseNotes('0.2.9', ['feat: add first-install counter and sync legal pages']),
+    'Änderungen in Version 0.2.9:\n\n- Rechtstexte auf Noah Kanders aktualisiert und Datenschutzhinweise zur Statistik präzisiert; Website um transparenten Erstinstallationszähler erweitert und Winterdesign entfernt.',
+  )
+})
+
 test('rejects unknown subjects and empty releases instead of publishing generic notes', () => {
   assert.throws(() => createGermanReleaseNotes('0.2.5', ['feat(settings): add color controls']), /deutsche Versionshinweis-Übersetzung/)
   assert.throws(() => createGermanReleaseNotes('0.2.5', []), /keine konkreten Änderungen/)

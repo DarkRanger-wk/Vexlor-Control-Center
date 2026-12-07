@@ -1,6 +1,7 @@
 import { pathToFileURL } from 'node:url'
 
 const translations = new Map([
+  ['feat: add first-install counter and sync legal pages', 'Rechtstexte auf Noah Kanders aktualisiert und Datenschutzhinweise zur Statistik präzisiert; Website um transparenten Erstinstallationszähler erweitert und Winterdesign entfernt.'],
   ['feat: enable default telemetry and update app preview', 'Nutzungsstatistiken sind bei Neuinstallationen standardmäßig aktiviert; die Website-Vorschau wurde erweitert.'],
   ['feat: spielhalle und admin-bereich erweitern', 'Spielhalle um passende Szenen und spielbezogene Erfolge erweitert; der Admin-Bereich zeigt App-Nutzer mit Online-Status und behält Anmeldungen bis zu einem Update.'],
   ['feat: website-domain und rechtstexte aktualisieren', 'Website auf www.vexlor.de umgestellt und offizielles Favicon ergänzt; rechtliche Hinweise im Impressum entfernt und Kontaktadresse auf info@vexlor.de geändert.'],

@@ -284,6 +284,7 @@ async function loadStats(period = 'day') {
     if (emptyStatsNode) emptyStatsNode.classList.toggle('hidden', hasData);
 
     const values = {
+      firstInstallations: data.firstInstallations,
       totalInstallations: data.totalInstallations,
       activeUsers: data.activeUsers,
       currentUsers: data.currentUsers,

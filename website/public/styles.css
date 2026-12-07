@@ -220,29 +220,84 @@ h3 { font-size: 1.25rem; }
   margin-bottom: 30px;
 }
 
-.kpi-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-
-.kpi {
-  min-width: 132px;
-  padding: 18px 20px;
-  border: 1px solid var(--line);
+.download-counter {
+  position: relative;
+  max-width: 470px;
+  overflow: hidden;
+  padding: 20px 22px 18px;
+  border: 1px solid rgba(122, 167, 255, 0.28);
   border-radius: 18px;
-  background: rgba(17, 29, 46, 0.75);
+  background:
+    radial-gradient(circle at 100% 0, rgba(76, 224, 255, 0.13), transparent 40%),
+    linear-gradient(145deg, rgba(17, 31, 52, 0.94), rgba(8, 17, 31, 0.88));
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2), inset 0 1px rgba(255, 255, 255, 0.04);
 }
 
-.kpi strong {
-  display: block;
-  font-size: 1.4rem;
-  margin-bottom: 4px;
+.download-counter-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.kpi span {
+.download-counter-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid rgba(99, 190, 255, 0.3);
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(90, 167, 255, 0.27), rgba(76, 224, 255, 0.12));
+  color: #bceaff;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.counter-eyebrow {
+  color: var(--highlight);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.download-counter h2 {
+  margin: 3px 0 0;
+  font-size: 1.08rem;
+  letter-spacing: 0;
+}
+
+.download-counter-value {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  margin: 18px 0 9px;
+}
+
+.download-counter-value strong {
+  color: var(--text);
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-shadow: 0 0 28px rgba(76, 224, 255, 0.18);
+}
+
+.download-counter-value span {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.download-counter > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.download-counter > p a {
+  color: var(--highlight);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .stats-consent-note {

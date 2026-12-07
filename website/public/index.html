@@ -53,22 +53,17 @@
               <a class="button primary" href="/download.html">Neueste Version herunterladen</a>
               <a class="button secondary" href="/features.html">Mehr erfahren</a>
             </div>
-            <div class="kpi-row">
-              <div class="kpi">
-                <strong data-stat="totalInstallations">—</strong>
-                <span>Installationen</span>
+            <div class="download-counter" aria-labelledby="download-counter-title">
+              <div class="download-counter-heading">
+                <span class="download-counter-mark" aria-hidden="true">V</span>
+                <div>
+                  <span class="counter-eyebrow">VEXLOR CONTROL CENTER</span>
+                  <h2 id="download-counter-title">Einmalige Erstinstallationen</h2>
+                </div>
               </div>
-              <div class="kpi">
-                <strong data-stat="activeUsers">—</strong>
-                <span>Aktive Nutzer</span>
-              </div>
-              <div class="kpi">
-                <strong data-stat="usersToday">—</strong>
-                <span>Heute aktiv</span>
-              </div>
+              <div class="download-counter-value"><strong data-stat="firstInstallations" aria-live="polite">—</strong><span>erfasst</span></div>
+              <p>Gezählt wird höchstens einmal pro pseudonymer Installationskennung. Updates zählen nicht erneut. Angezeigt werden nur Installationen mit aktivierter optionaler Nutzungsstatistik; beim Ausschalten werden die zugehörigen Daten gelöscht. <a href="/stats.html">So werden die Zahlen erhoben</a></p>
             </div>
-            <p class="empty-state hidden" data-empty-stats>Statistiken erscheinen erst, wenn Nutzer die optionale Erfassung in der App aktivieren.</p>
-            <p class="stats-consent-note">Bei neuen Installationen sind Nutzungsstatistiken standardmäßig aktiviert. Du kannst sie jederzeit in der App unter <strong>Einstellungen → Datenschutz & lokale Daten</strong> ausschalten. <a href="/stats.html">Alle Statistiken ansehen</a></p>
           </div>
 
           <div class="hero-visual" role="img" aria-label="Vorschau des Vexlor Control Center Dashboards">
@@ -171,10 +166,6 @@
             <h2>Aktive Nutzung in Zahlen</h2>
           </div>
           <div class="stats-grid">
-            <article class="stat-card">
-              <small>Gesamtinstallationen</small>
-              <div class="value" data-stat="totalInstallations">—</div>
-            </article>
             <article class="stat-card">
               <small>Aktive Nutzer</small>
               <div class="value" data-stat="activeUsers">—</div>

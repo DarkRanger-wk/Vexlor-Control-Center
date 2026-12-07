@@ -65,15 +65,36 @@ test('all pages reference the official desktop logo in browser and mobile icon f
   assert.match(svg, /<svg\b/);
 });
 
-test('legal pages use the Vexlor contact address and omit the imprint review warning', async () => {
+test('legal pages use the app operator name and contact address without the review warning', async () => {
   const [imprint, privacy, terms] = await Promise.all(
     ['imprint.html', 'privacy.html', 'terms.html'].map((file) => readFile(join(publicDirectory, file), 'utf8')),
   );
+  const appSettings = await readFile(join(publicDirectory, '..', '..', 'src', 'pages', 'SettingsPage.tsx'), 'utf8');
 
   for (const html of [imprint, privacy, terms]) {
     assert.match(html, /mailto:info@vexlor\.de/);
     assert.match(html, />info@vexlor\.de</);
     assert.doesNotMatch(html, /kontakt\.noah224@gmail\.com/);
+    assert.doesNotMatch(html, /Noah Scheider|Noah Schneider/);
   }
-  assert.doesNotMatch(imprint, /Angaben vor einer öffentlichen Veröffentlichung fachlich und rechtlich prüfen lassen/);
+  assert.match(imprint, /Name: Noah Kanders/);
+  assert.match(imprint, /John-F-Kennedy Straße 10/);
+  assert.match(appSettings, /Name: Noah Kanders/);
+  assert.match(privacy, /Die Website zählt dabei höchstens eine Erstinstallation pro Installationskennung/);
+  assert.match(appSettings, /Die Website zählt dabei höchstens eine Erstinstallation pro Installationskennung/);
+  assert.doesNotMatch(privacy, /Diese Datenschutzhinweise sind vor einer öffentlichen Veröffentlichung rechtlich zu prüfen/);
+});
+
+test('homepage uses a transparent first-installation counter and winter effects are removed', async () => {
+  const [homepage, stylesheet] = await Promise.all([
+    readFile(join(publicDirectory, 'index.html'), 'utf8'),
+    readFile(join(publicDirectory, 'styles.css'), 'utf8'),
+  ]);
+  assert.match(homepage, /VEXLOR CONTROL CENTER/);
+  assert.match(homepage, /data-stat="firstInstallations"/);
+  assert.match(homepage, /Updates zählen nicht erneut/);
+  assert.match(homepage, /beim Ausschalten werden die zugehörigen Daten gelöscht/);
+  assert.doesNotMatch(stylesheet, /winter-|snowfall|icicles/);
+  await assert.rejects(readFile(join(publicDirectory, 'winter-snow.svg')));
+  await assert.rejects(readFile(join(publicDirectory, 'winter-icicles.svg')));
 });
